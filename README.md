@@ -64,5 +64,5 @@ http://localhost:3000
 ## Contributors
 
 1. Kipkosgei Silas (ksilas)
-2.
+2.Alphonce Oyunga (aloduor)
 3.
