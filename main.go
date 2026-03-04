@@ -9,7 +9,7 @@ import (
 func main() {
   //Define routes
   http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request){
-	fmt.Println("Hello, you've reached the server!", w)
+	fmt.Println("Hello, you've reached the server!")
   })	
 
    //start server on :3000
