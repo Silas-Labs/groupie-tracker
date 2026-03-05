@@ -18,6 +18,13 @@ type Artist struct {
   ConcertDates string `json:"concertDates"`
   Relations string `json:"relations"`
 }
+
+type Location struct {
+Id int `json:"id"`
+Locations []string `json:"locations"`
+Dates string `json:"dates"`
+}
+
 func main() {
   //Define routes
   http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request){
