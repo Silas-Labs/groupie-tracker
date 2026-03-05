@@ -14,15 +14,24 @@ type Artist struct {
   Members []string `json:"members"`
   CreationDate int `json:"ceationDate"`
   FirstAlbum string `json:"firstAlbum"`
-  Locations string `json:"locations"`
-  ConcertDates string `json:"concertDates"`
-  Relations string `json:"relations"`
+  Locations Location `json:"locations"`
+  ConcertDates Date `json:"concertDates"`
+  Relations Relation `json:"relations"`
 }
 
 type Location struct {
 Id int `json:"id"`
 Locations []string `json:"locations"`
-Dates string `json:"dates"`
+Dates Date `json:"dates"`
+}
+
+type Date struct {
+  Id int `json:"id"`
+  Dates []string `json:"dates"`
+}
+
+type Relation struct {
+
 }
 
 func main() {
