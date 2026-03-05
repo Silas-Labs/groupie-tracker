@@ -6,6 +6,18 @@ import (
  "net/http"
 )
 
+//define structures for artist, locations, date and relation
+type Artist struct {
+  Id int `json:"id"`
+  Image string `json:"image"`
+  Name string `json:"name"`
+  Members []string `json:"members"`
+  CreationDate int `json:"ceationDate"`
+  FirstAlbum string `json:"firstAlbum"`
+  Locations string `json:"locations"`
+  ConcertDates string `json:"concertDates"`
+  Relations string `json:"relations"`
+}
 func main() {
   //Define routes
   http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request){
