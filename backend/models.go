@@ -6,11 +6,11 @@ type Artist struct {
   Image string `json:"image"`
   Name string `json:"name"`
   Members []string `json:"members"`
-  CreationDate int `json:"ceationDate"`
+  CreationDate int `json:"creationDate"`
   FirstAlbum string `json:"firstAlbum"`
-  Locations Location `json:"locations"`
-  ConcertDates Date `json:"concertDates"`
-  Relations Relation `json:"relations"`
+  Locations string `json:"locations"` //this is because the artist object expects an url string not the whole location object 
+  ConcertDates string`json:"concertDates"`
+  Relations string `json:"relations"`
 }
 
 type Location struct {
@@ -26,5 +26,5 @@ type Date struct {
 
 type Relation struct { 
   Id int `json:"id"`
-  DatesLocation map[string][]string `json:"datesLocations"`
+  DatesLocation map[string][]string `json:"datesLocations"` //match API keys exactly 
 }
