@@ -29,6 +29,26 @@ type Relation struct {
   DatesLocation map[string][]string `json:"datesLocations"` //match API keys exactly 
 }
 
+//this struct is necessarry for unmarshalling /locations , /dates and /relations end points 
 type LocationIndex struct {
-	
+	Index []Location `json:"index"`
+}
+
+type DateIndex struct {
+  Index []Date `json:"index"`
+}
+
+type RelationIndex struct {
+  Index []Date `json:"index"` 
+}
+
+// for rendering (this is what we use to render the homepage "index.html" with all artists' data, including their concerts' locations and dates)
+type Concert struct {
+	Location string
+	Dates    []string
+}
+
+type ArtistData struct {
+	Artist
+	Concerts []Concert
 }
