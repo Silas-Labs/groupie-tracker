@@ -22,7 +22,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	for _, artist := range artistsData {
-		if fmt.Sprintf("%d", artist.ID) == id {
+		if fmt.Sprintf("%d", artist.Id) == id {
 			err := templates.ExecuteTemplate(w, "artist.html", artist)
 			if err != nil {
 				renderServerError(w)
@@ -32,6 +32,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	http.NotFound(w, r)
+	renderNotfoundError(w)
 }
 
 // error handlers - these handlers render custom error pages for 500 Internal Server Error and 404 Not Found errors. They use the templates package to render the appropriate HTML template for each error type.
