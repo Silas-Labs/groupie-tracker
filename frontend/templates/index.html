@@ -2,7 +2,7 @@
 <html>
   <head>
     <title>Groupie Tracker</title>
-    <link rel="stylesheet" href="/static/style.css" type="text/css" />
+    <link rel="stylesheet" href="/static/index.css" type="text/css" />
   </head>
 
   <body>
@@ -19,9 +19,9 @@
       <div class="grid">
         {{range .}}
         <div class="card">
-          <img src="{{.Image}}" />
-          <h2>{{.Name}}</h2>
-          <p>Released: {{.CreationDate}}</p>
+          <img src="{{.Image}}" class="logo" />
+          <h2 class="band-name">{{.Name}}</h2>
+          <p class="released">Released: {{.CreationDate}}</p>
           <a class="btn" href="/artist?id={{.ID}}">More Details</a>
         </div>
         {{end}}
