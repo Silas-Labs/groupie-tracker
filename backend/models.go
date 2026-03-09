@@ -39,7 +39,7 @@ type DateIndex struct {
 }
 
 type RelationIndex struct {
-  Index []Date `json:"index"` 
+  Index []Relation `json:"index"` 
 }
 
 // for rendering (this is what we use to render the homepage "index.html" with all artists' data, including their concerts' locations and dates)
