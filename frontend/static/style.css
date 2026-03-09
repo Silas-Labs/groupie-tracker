@@ -1,1 +1,99 @@
-/* css code will go here */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: rgb(216, 211, 211);
+    font-family: 'Verdana', Geneva, Tahoma, sans-serif;
+    color: #333;
+    text-align: center;
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+.head h1 {
+    font-size: 40px;
+    margin: 20px 0 20px 0;
+}
+
+.grid {
+    width: 90%;
+    height: auto;
+    border: 2px black;
+    border-radius: 10%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.card {
+    width: 250px;
+    height: auto;
+    background: grey;
+    border-radius: 8px;
+    border: 2px black;
+    padding: 10px 10px 20px 10px;
+    margin: 10px;
+    text-align: left;
+}
+
+.content {
+    margin: 0 auto;
+    width: 1080px;
+    max-width: 1400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card img {
+    width: 250px;
+    border-radius: 8px;
+}
+
+.card h2 {
+    font-weight: bold;
+    font-size: 24px;
+    color: white;
+    text-shadow: black;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.card a {
+    text-decoration: none;
+    color: white;
+    background-color: blue;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+form button {
+    text-decoration: none;
+    color: white;
+    background-color: blue;
+    padding: 8px;
+    border-radius: 6px;
+    outline: none;
+    border: none;
+}
+
+form input {
+    outline: none;
+    border: 1px solid black;
+    padding: 8px;
+    border-radius: 8px;
+    color: black;
+}

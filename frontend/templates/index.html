@@ -1,11 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
-    <p>here will go the html code</p>
+    <div class="head">
+        <h1>Wall Of Fame</h1>
+        <!-- this form POSTs to /search handler and returns artist(s), populates index.html with the results -->
+        <form method="GET" action="/search">
+            <input type="text" name="q" placeholder="type here to search...">
+            <button class="btn" type="submit">Search</button>
+        </form>
+    </div>
+    <!-- fetching and displaying all artists' data on the homepage "index.html" -->
+    <div class="content">
+        <div class="grid">
+            {{range .}}
+            <div class="card">
+                <img src="{{.Image}}">
+                <h2>{{.Name}}</h2>
+                <p>Released: {{.CreationDate}}</p>
+                <a class="btn" href="/artist?id={{.ID}}">More Details</a>
+            </div>
+            {{end}}
+        </div>
+    </div>
 </body>
+
 </html>
