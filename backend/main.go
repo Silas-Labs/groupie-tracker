@@ -1,10 +1,10 @@
 package main
 
 import (
- "fmt"
-  "html/template"
- "log"
- "net/http"
+	"fmt"
+	"html/template"
+	"log"
+	"net/http"
 )
 
 var templates *template.Template
@@ -20,7 +20,7 @@ func main() {
 
 	templates = template.Must(template.ParseGlob("frontend/templates/*.html"))
 
-	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("frontend/static"))))
 	http.HandleFunc("/", homeHandler)
 
    //start server on :3000
