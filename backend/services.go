@@ -66,7 +66,7 @@ func BuildArtistDataSet() ([]ArtistData, error) {
 		// find the corresponding relations for the current artist and build the concerts data
 		for _, relation := range relations {
 			if relation.ID == artist.ID {
-				for location, dates := range relation.DatesLocations {
+				for location, dates := range relation.DatesLocation {
 					concerts = append(concerts, Concert{
 						Location: location,
 						Dates:    dates,
