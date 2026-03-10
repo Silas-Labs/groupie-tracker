@@ -23,6 +23,7 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("frontend/static"))))
 	http.HandleFunc("/", homeHandler)
   http.HandleFunc("/artist", artistHandler)
+  http.HandleFunc("/search", searchHandler)
 
    //start server on :3000
   fmt.Println("server running on http://localhost:3000")
