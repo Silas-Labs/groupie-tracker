@@ -1,1 +1,21 @@
 /* css code will go here */
+
+/*Artist detail page */
+
+.arstist-detail {
+    display: flex;
+    align-items: flex-start;
+    gap:30px;
+    width:80%;
+    margin: 40px auto;
+}
+
+.arstist-detail img {
+    width: 300px;
+    border-radius: 10px;
+}
+
+.artist-info {
+    text-align: left;
+    max-width: 600px;
+}
