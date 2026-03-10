@@ -35,9 +35,11 @@ func GetArtists() ([]Artist, error) {
 
 // fetch relations data
 func GetRelations() ([]Relation, error) {
-	var index RelationIndex
-	err := fetchData("https://groupietrackers.herokuapp.com/api/relation", &index)
-	return index.Index, err
+	var wrapper struct {
+		Relations []Relation `json:"index"`
+	}
+	err := fetchData("https://groupietrackers.herokuapp.com/api/relation", &wrapper)
+	return wrapper.Relations, err
 }
 
 // combined fetch - this function combines the artists and relations data to build a complete dataset for rendering the homepage "index.html" with all artists' data, including their concerts' locations and dates.
