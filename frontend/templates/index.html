@@ -1,33 +1,31 @@
 <!DOCTYPE html>
 <html>
-
-<head>
+  <head>
     <title>Groupie Tracker</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
+    <link rel="stylesheet" href="/static/index.css" type="text/css" />
+  </head>
 
-<body>
+  <body>
     <div class="head">
-        <h1>Wall Of Fame</h1>
-        <!-- this form POSTs to /search handler and returns artist(s), populates index.html with the results -->
-        <form method="GET" action="/search">
-            <input type="text" name="q" placeholder="type here to search...">
-            <button class="btn" type="submit">Search</button>
-        </form>
+      <h1>Wall Of Fame</h1>
+      <!-- this form POSTs to /search handler and returns artist(s), populates index.html with the results -->
+      <form method="GET" action="/search">
+        <input type="text" name="q" placeholder="type here to search..." />
+        <button class="btn" type="submit">Search</button>
+      </form>
     </div>
     <!-- fetching and displaying all artists' data on the homepage "index.html" -->
     <div class="content">
-        <div class="grid">
-            {{range .}}
-            <div class="card">
-                <img src="{{.Image}}">
-                <h2>{{.Name}}</h2>
-                <p>Released: {{.CreationDate}}</p>
-                <a class="btn" href="/artist?id={{.ID}}">More Details</a>
-            </div>
-            {{end}}
+      <div class="grid">
+        {{range .}}
+        <div class="card">
+          <img src="{{.Image}}" class="logo" />
+          <h2 class="band-name">{{.Name}}</h2>
+          <p class="released">Released: {{.CreationDate}}</p>
+          <a class="btn" href="/artist?id={{.ID}}">More Details</a>
         </div>
+        {{end}}
+      </div>
     </div>
-</body>
-
+  </body>
 </html>
