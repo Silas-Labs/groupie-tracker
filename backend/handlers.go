@@ -11,7 +11,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path == "/"{
 	err := templates.ExecuteTemplate(w, "index.html", artistsData)
 	if err != nil {
-		renderServerError(w)
+		renderServerError(w,r)
 	}
 } else {
 	renderNotfoundError(w)
@@ -56,7 +56,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 		if fmt.Sprintf("%d", artist.ID) == id {
 			err := templates.ExecuteTemplate(w, "artist.html", artist)
 			if err != nil {
-				renderServerError(w)
+				renderServerError(w,r)
 			}
 			return
 		}
@@ -66,7 +66,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // error handlers - these handlers render custom error pages for 500 Internal Server Error and 404 Not Found errors. They use the templates package to render the appropriate HTML template for each error type.
-func renderServerError(w http.ResponseWriter) {
+func renderServerError(w http.ResponseWriter,r *http.Request) {
 	w.WriteHeader(http.StatusInternalServerError)
 	err := templates.ExecuteTemplate(w, "500.html", nil)
 	if err != nil {
@@ -74,7 +74,7 @@ func renderServerError(w http.ResponseWriter) {
 	}
 }
 
-func renderNotfoundError(w http.ResponseWriter) {
+func renderNotfoundError(w http.ResponseWriter,r *http.Request) {
 	w.WriteHeader(http.StatusNotFound)
 	err := templates.ExecuteTemplate(w, "404.html", nil)
 	if err != nil {
