@@ -100,7 +100,7 @@ form input {
 
 /*Artist detail page */
 
-.arstist-detail {
+.detail-page {
     display: flex;
     align-items: flex-start;
     gap:30px;
