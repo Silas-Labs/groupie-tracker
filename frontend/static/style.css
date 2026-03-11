@@ -102,22 +102,24 @@ form input {
 
 .detail-page {
     display: flex;
-    align-items: flex-start;
-    gap:40px;
+    align-items: center;
+    justify-content: center;
+    gap:50px;
     width:85%;
     margin: 40px auto;
 }
 
-/*Members section (left side) */
-.mem-right {
-    width: 200px;
-}
 
 /*image section*/
 
+.artist-name {
+    margin-bottom: 15px;
+}
+
 .image img {
-    width: 500px;
+    width: 400px;
     border-radius: 10px;
+    display: block;
 }
 
 /*right side content*/
@@ -126,18 +128,38 @@ form input {
     flex: 1;
 }
 
-.member-list {
-    list-style: none;
-    padding: 0;
+.info-section {
+    display: flex;
+    gap: 100px;
+    background-color: #e1feff;
+    border-radius: 20px;
+    height: auto;
+    padding: 20px 0 50px 40px;
+
 }
 
-.member-list li {
-    margin-bottom: 5px;
+.members h2{
+    padding-bottom: 10px;
+    font-weight: bold;
+    text-align:left;
 }
 
 /*concert items */
-.item {
-    margin-bottom: 15px;
+.concerts h2{
+    padding-bottom: 10px;
+    font-weight: bold;
+    text-align:left;
+}
+
+/* clean list style */
+.member-list {
+    list-style: none;
+    padding: 0;
+
+}
+
+ul > li {
+    list-style: none;
 }
 /*.artist-info {
     text-align: left;
