@@ -7,39 +7,45 @@
 </head>
 
 <body>
-    <div class="detail-page">
+    <a class="btn" href="/">Back</a>
 
-        <a class="btn" href="/">Back</a>
-        
+    <div class="detail-page">
+       
         <div class="image">
+            <h1 class="artist-name">{{.Name}}</h1>
             <img src="{{.Image}}" alt="{{.Name}}">
          </div>
 
             <!-- RIGHT SIDE DETAILS-->
             <div class="details">
-                <h1 class="artist-name">{{.Name}}</h1>
 
-                <h2>Members</h2>
-                <ul class="members-list">
-                    {{range .Members}}
-                    <li>{{.}}</li>
-                    {{end}}
-                </ul>
-            
+                <div class="info-section">
+
+                    <div class="members">
+                        <h2>Members</h2>
+                        <ul class="members-list">
+                            {{range .Members}}
+                            <li>{{.}}</li>
+                            {{end}}
+                        </ul>
+                    </div>
         
-            <h2 class="conc-header">Concerts</h2>
+                   <div class="concerts">
+                    <h2>Concerts</h2>
 
-            <div class="concerts" id="concertList">
-                {{range .Concerts}}
-                <div class="item">
-                    <h3 class="location">{{.Location}}</h3>
-                    <ul class="dates-list">
-                        {{range .Dates}}
-                        <li>{{.}}</li>
-                        {{end}}
-                    </ul>
+                    {{range .Concerts}}
+                    <div class="item">
+                        <h3>{{.Location}}</h3>
+                        <ul>
+                           {{range .Dates}}
+                           <li>{{.}}</li>
+                           {{end}}
+                        </ul>
+                    </div>
+                    {{end}}
+
                 </div>
-                {{end}}
+
             </div>
 
         </div>
