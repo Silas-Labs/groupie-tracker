@@ -3,17 +3,48 @@ package main
 import (
 	"fmt"
 	"net/http"
+	"strconv"
 )
 
 // home handler - this handler serves the homepage "index.html" and populates it with all artists' data, including their concerts' locations and dates. It uses the templates package to render the HTML template with the provided data.
 func homeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path == "/"{
 	err := templates.ExecuteTemplate(w, "index.html", artistsData)
 	if err != nil {
 		renderServerError(w)
 	}
+} else {
+	renderNotfoundError(w)
+}
 }
 
 // search handler - this handler processes the search query and returns the matching artists. It searches through the artists' names and members' names for matches with the query.
+func searchHandler(w http.ResponseWriter, r *http.Request) {
+	//get url query params
+	query := r.URL.Query().Get("q")
+	//handle if query is ID
+	id,err:= strconv.Atoi(query)
+
+	artist := []ArtistData{}
+	
+	if err == nil {
+		for _,v := range artistsData{
+			if v.Artist.ID == id {
+				artist = append(artist, v)
+			}
+		}
+		
+	err := templates.ExecuteTemplate(w, "index.html", artist)
+	if err != nil {
+		renderServerError(w)
+	}
+	}
+
+
+}
+
+
+//artist handler
 func artistHandler(w http.ResponseWriter, r *http.Request) {
 	id := r.URL.Query().Get("id")
 	if id == "" {

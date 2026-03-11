@@ -16,6 +16,7 @@
     </div>
     <!-- fetching and displaying all artists' data on the homepage "index.html" -->
     <div class="content">
+      {{if .}}
       <div class="grid">
         {{range .}}
         <div class="card">
@@ -26,6 +27,9 @@
         </div>
         {{end}}
       </div>
+      {{else}}
+      <p>No artist(s) found!</p>
+      {{end}}
     </div>
   </body>
 </html>
