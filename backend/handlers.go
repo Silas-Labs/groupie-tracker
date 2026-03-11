@@ -15,7 +15,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		renderServerError(w,r)
 	}
 } else {
-	renderNotfoundError(w)
+	renderNotfoundError(w,r)
 }
 }
 
@@ -24,7 +24,6 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 	//get url query params
 	query := r.URL.Query().Get("q")
 	field := r.URL.Query().Get("field")
-
 	artist := []ArtistData{}
 	
 	switch field {
@@ -45,6 +44,18 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 				artist = append(artist, v)
 			}
 		}
+
+	case "year":
+		year, err := strconv.Atoi(query)
+		if err == nil {
+			for _, v := range artistsData {
+				if v.Artist.CreationDate == year {
+					artist = append(artist, v)
+				}
+			}
+		}
+
+
 	}
 
 	err := templates.ExecuteTemplate(w, "index.html", artist)
