@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
+	"strings"
 )
 
 // home handler - this handler serves the homepage "index.html" and populates it with all artists' data, including their concerts' locations and dates. It uses the templates package to render the HTML template with the provided data.
@@ -11,10 +12,10 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path == "/"{
 	err := templates.ExecuteTemplate(w, "index.html", artistsData)
 	if err != nil {
-		renderServerError(w)
+		renderServerError(w,r)
 	}
 } else {
-	renderNotfoundError(w)
+	renderNotfoundError(w,r)
 }
 }
 
@@ -22,23 +23,45 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 func searchHandler(w http.ResponseWriter, r *http.Request) {
 	//get url query params
 	query := r.URL.Query().Get("q")
-	//handle if query is ID
-	id,err:= strconv.Atoi(query)
-
+	field := r.URL.Query().Get("field")
 	artist := []ArtistData{}
 	
-	if err == nil {
-		for _,v := range artistsData{
-			if v.Artist.ID == id {
+	switch field {
+
+	case "id":
+		id, err := strconv.Atoi(query)
+		if err == nil {
+			for _, v := range artistsData {
+				if v.Artist.ID == id {
+					artist = append(artist, v)
+				}
+			}
+		}
+
+	case "name":
+		for _, v := range artistsData {
+			if strings.Contains(strings.ToLower(v.Artist.Name), strings.ToLower(query)) {
 				artist = append(artist, v)
 			}
 		}
-		
+
+	case "year":
+		year, err := strconv.Atoi(query)
+		if err == nil {
+			for _, v := range artistsData {
+				if v.Artist.CreationDate == year {
+					artist = append(artist, v)
+				}
+			}
+		}
+
+
+	}
+
 	err := templates.ExecuteTemplate(w, "index.html", artist)
-	if err != nil {
-		renderServerError(w)
-	}
-	}
+		if err != nil {
+			renderServerError(w,r)
+		}
 
 
 }
@@ -56,7 +79,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 		if fmt.Sprintf("%d", artist.ID) == id {
 			err := templates.ExecuteTemplate(w, "artist.html", artist)
 			if err != nil {
-				renderServerError(w)
+				renderServerError(w,r)
 			}
 			return
 		}
@@ -66,7 +89,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // error handlers - these handlers render custom error pages for 500 Internal Server Error and 404 Not Found errors. They use the templates package to render the appropriate HTML template for each error type.
-func renderServerError(w http.ResponseWriter) {
+func renderServerError(w http.ResponseWriter,r *http.Request) {
 	w.WriteHeader(http.StatusInternalServerError)
 	err := templates.ExecuteTemplate(w, "500.html", nil)
 	if err != nil {
@@ -74,7 +97,7 @@ func renderServerError(w http.ResponseWriter) {
 	}
 }
 
-func renderNotfoundError(w http.ResponseWriter) {
+func renderNotfoundError(w http.ResponseWriter,r *http.Request) {
 	w.WriteHeader(http.StatusNotFound)
 	err := templates.ExecuteTemplate(w, "404.html", nil)
 	if err != nil {

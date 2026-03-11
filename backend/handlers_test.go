@@ -13,10 +13,10 @@ func TestStatusCodes(t *testing.T) {
 		handler http.HandlerFunc
 		code int
 	}{
-		{"home",HomeHandler,http.StatusOK},
-		{"artist-detail",ArtistDetailHandler,http.StatusOK},
-		{"not-found",NotFoundHandler,http.StatusNotFound},
-		{"error",ServerErrorHandler,http.StatusInternalServerError},
+		{"home",homeHandler,http.StatusOK},
+		{"artist-detail",artistHandler,http.StatusOK},
+		{"not-found",renderNotfoundError,http.StatusNotFound},
+		{"error",renderServerError,http.StatusInternalServerError},
 	}
 
 	for _, v := range routes {
