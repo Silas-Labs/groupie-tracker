@@ -33,11 +33,11 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 				artist = append(artist, v)
 			}
 		}
-		if len(artist) != 0{
+		
 	err := templates.ExecuteTemplate(w, "index.html", artist)
 	if err != nil {
 		renderServerError(w)
-	}}
+	}
 	}
 
 
