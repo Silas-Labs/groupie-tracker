@@ -97,3 +97,49 @@ form input {
     border-radius: 8px;
     color: black;
 }
+
+/*Artist detail page */
+
+.detail-page {
+    display: flex;
+    align-items: flex-start;
+    gap:40px;
+    width:85%;
+    margin: 40px auto;
+}
+
+/*Members section (left side) */
+.mem-right {
+    width: 200px;
+}
+
+/*image section*/
+
+.image img {
+    width: 500px;
+    border-radius: 10px;
+}
+
+/*right side content*/
+
+.details {
+    flex: 1;
+}
+
+.member-list {
+    list-style: none;
+    padding: 0;
+}
+
+.member-list li {
+    margin-bottom: 5px;
+}
+
+/*concert items */
+.item {
+    margin-bottom: 15px;
+}
+/*.artist-info {
+    text-align: left;
+    max-width: 600px;
+}*/

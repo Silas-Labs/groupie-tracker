@@ -8,20 +8,25 @@
 
 <body>
     <div class="detail-page">
+
+        <a class="btn" href="/">Back</a>
+        
         <div class="image">
-            <img src="{{.Image}}" width="300">
-            <h1 class="artist-name">{{.Name}}</h1>
-            <div class="mem-left">
-                <h2 class="members">Members</h2>
+            <img src="{{.Image}}" alt="{{.Name}}">
+         </div>
+
+            <!-- RIGHT SIDE DETAILS-->
+            <div class="details">
+                <h1 class="artist-name">{{.Name}}</h1>
+
+                <h2>Members</h2>
                 <ul class="members-list">
                     {{range .Members}}
                     <li>{{.}}</li>
                     {{end}}
                 </ul>
-            </div>
-            <a class="btn" href="/">Back</a>
-        </div>
-        <div class="right-side">
+            
+        
             <h2 class="conc-header">Concerts</h2>
 
             <div class="concerts" id="concertList">
@@ -36,8 +41,9 @@
                 </div>
                 {{end}}
             </div>
+
         </div>
-    </div>
+
     </div>
 </body>
 </html>
