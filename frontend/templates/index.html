@@ -25,8 +25,19 @@
     <!-- fetching and displaying all artists' data on the homepage "index.html" -->
     <div class="content">
       {{if .}}
+        <!-- pagination -->
+        <div class="pagination">
+          {{if gt .CurrentPage 1}}
+          <a href="/?page={{sub .CurrentPage 1}}">Prev</a>
+          {{end}}
+          <span>Page {{.CurrentPage}} / {{.TotalPages}}</span>
+          {{if lt .CurrentPage .TotalPages}}
+          <a href="/?page={{add .CurrentPage 1}}">Next</a>
+          {{end}}
+        </div>
+        
       <div class="grid">
-        {{range .}}
+        {{range .Artists}}
         <div class="card">
           <img src="{{.Image}}" class="logo" />
           <h2 class="band-name">{{.Name}}</h2>

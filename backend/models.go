@@ -52,3 +52,10 @@ type ArtistData struct {
 	Artist
 	Concerts []Concert
 }
+
+// for pagination (this is what we use to render the homepage "index.html" with paginated artists' data, including their concerts' locations and dates)
+type PaginationData struct {
+	Artists     []ArtistData
+	CurrentPage int
+	TotalPages  int
+}
