@@ -8,15 +8,60 @@ import (
 )
 
 // home handler - this handler serves the homepage "index.html" and populates it with all artists' data, including their concerts' locations and dates. It uses the templates package to render the HTML template with the provided data.
+
+// func homeHandler(w http.ResponseWriter, r *http.Request) {
+// 	if r.URL.Path == "/"{
+// 	err := templates.ExecuteTemplate(w, "index.html", artistsData)
+// 	if err != nil {
+// 		renderServerError(w,r)
+// 	}
+// } else {
+// 	renderNotfoundError(w,r)
+// }
+// }
+
+
 func homeHandler(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path == "/"{
-	err := templates.ExecuteTemplate(w, "index.html", artistsData)
-	if err != nil {
-		renderServerError(w,r)
+	if r.URL.Path != "/" {
+		renderNotfoundError(w, r)
+		return
 	}
-} else {
-	renderNotfoundError(w,r)
-}
+
+	// pagination setup
+	pageSize := 6
+	pageStr := r.URL.Query().Get("page")
+
+	page := 1
+	if pageStr != "" {
+		p, err := strconv.Atoi(pageStr)
+		if err == nil && p > 0 {
+			page = p
+		}
+	}
+
+	start := (page - 1) * pageSize
+	end := start + pageSize
+
+	if start > len(artistsData) {
+		start = len(artistsData)
+	}
+
+	if end > len(artistsData) {
+		end = len(artistsData)
+	}
+
+	totalPages := (len(artistsData) + pageSize - 1) / pageSize
+
+	data := PaginationData{
+		Artists:     artistsData[start:end],
+		CurrentPage: page,
+		TotalPages:  totalPages,
+	}
+
+	err := templates.ExecuteTemplate(w, "index.html", data)
+	if err != nil {
+		renderServerError(w, r)
+	}
 }
 
 // search handler - this handler processes the search query and returns the matching artists. It searches through the artists' names and members' names for matches with the query.
