@@ -55,15 +55,21 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 
-
+	case "location":
+			for _, v := range artistsData {
+				for _,w := range v.Concerts{
+					if strings.Contains(strings.ToLower(w.Location), strings.ToLower(query)) {
+						artist = append(artist, v)
+						break
+					}
+				}
+			}
 	}
 
 	err := templates.ExecuteTemplate(w, "index.html", artist)
 		if err != nil {
 			renderServerError(w,r)
 		}
-
-
 }
 
 
