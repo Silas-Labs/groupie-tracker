@@ -17,13 +17,74 @@ body {
   text-align: center;
 }
 
-.head {
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+form input {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(1, 2, 2, 0.747);
+  width: 250px;
+  font-weight: 500;
+}
+
+form .fmbtn {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    background-color: rgb(255, 107, 9);
+    padding: 10px 20px;
+    border-radius: 6px;
+    outline: none;
+    border: none;
+    font-size: medium;
+    font-weight: bold;
+  }
+
+.fmbtn:hover {
+    background-color: rgb(252, 164, 0);
+ }
+
+ form select {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(1, 2, 2, 0.747);
+  width: 130px;
+  font-weight: 500;
+ }
+
+ .head {
   display: flex;
-  flex-direction: column;
-  padding-bottom: 20px;
-  background-color: rgba(1, 2, 2, 0.747);
+  padding: 15px 0;
+  align-items: center;
+  background-color: rgba(0, 22, 68, 0.747);
   width: 100%;
-  height: 150px;
+  height: auto;
+  margin-bottom: 50px;
+}
+.nav-bar {
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  width: 1200px;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: white;
+}
+
+.oops {
+  font-size: 18px;
+  font-weight: bold;
+  color: rgb(0, 4, 59);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.nav-bar .h1logo {
+  font-size: 35px;
+  font-family: 'Cursive', Geneva, Tahoma, sans-serif;
+  font-weight: bold;
 }
 
 .grid {
