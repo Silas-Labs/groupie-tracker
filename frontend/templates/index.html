@@ -7,18 +7,20 @@
 
   <body>
     <div class="head">
-    <div class="nav-bar">
+      <div class="nav-bar">
         <a href="/" class="h1logo">Wall Of Fame</a>
         <!-- this form POSTs to /search handler and returns artist(s), populates index.html with the results -->
         <form method="GET" action="/search">
           <input type="text" name="q" placeholder="Type here to search..." />
           <select name="filter">
+            <option value="id">ID</option>
             <option value="name">Name</option>
+            <option value="year">Release Year</option>
             <option value="location">Location</option>
           </select>
           <button class="fmbtn" type="submit">Search</button>
         </form>
-    </div>
+      </div>
     </div>
     <!-- fetching and displaying all artists' data on the homepage "index.html" -->
     <div class="content">
@@ -35,7 +37,9 @@
         {{end}}
       </div>
       {{else}}
-      <p class="oops">Oopsies! Search didn't return any artist(s). Try again!!</p>
+      <p class="oops">
+        Oopsies! Search didn't return any artist(s). Try again!!
+      </p>
       {{end}}
     </div>
   </body>
