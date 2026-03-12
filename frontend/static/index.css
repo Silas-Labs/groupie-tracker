@@ -15,6 +15,7 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  width: vw;
 }
 
 a {
@@ -74,6 +75,12 @@ form .fmbtn {
   color: white;
 }
 
+.content {
+  width: 1200px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
 .oops {
   font-size: 18px;
   font-weight: bold;
@@ -88,10 +95,16 @@ form .fmbtn {
 }
 
 .grid {
-  display: grid;
+  /* display: grid;
   padding-top: 5px;
   grid-template-columns: repeat(5, 1fr);
+  gap: 20px; */
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+
 }
 
 .card {
