@@ -23,7 +23,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 func searchHandler(w http.ResponseWriter, r *http.Request) {
 	//get url query params
 	query := r.URL.Query().Get("q")
-	field := r.URL.Query().Get("field")
+	field := r.URL.Query().Get("filter")
 	artist := []ArtistData{}
 	
 	switch field {
