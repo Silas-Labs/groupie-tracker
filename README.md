@@ -47,19 +47,41 @@ The goal is to build a user-friendly website displaying this information with vi
 
 ## Usage
 
+### Run with Go
+
 1. Run the Go server:
 
-```
-go run ./backend
-```
+   ```
+   go run ./backend
+   ```
 
 2. Open the site in a browser at:
 
-```
-http://localhost:3000
-```
+   ```
+   http://localhost:3000
+   ```
 
 3. Interact with the site to view artist and concert information.
+
+### Build and Run with Docker
+
+1. Build the Docker image:
+
+   ```
+   docker build -t groupie-tracker .
+   ```
+
+2. Run the Docker container :
+
+   ```
+   docker run --rm -p 3000:3000 groupie-tracker
+   ```
+
+3. Open your browser at:
+
+   ```
+   http://localhost:3000
+   ```
 
 ## Contributors
 
