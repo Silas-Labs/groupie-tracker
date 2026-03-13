@@ -50,7 +50,7 @@ The goal is to build a user-friendly website displaying this information with vi
 1. Run the Go server:
 
 ```
-go run main.go
+go run ./backend
 ```
 
 2. Open the site in a browser at:
