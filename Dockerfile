@@ -15,7 +15,7 @@ COPY frontend/ ./frontend
 # Build the Go binary
 RUN go build -o app ./backend
 
-# Final stage: minimal image with compiled binary + templates
+# Final stage: minimal image with compiled binary  + templates
 FROM alpine:3.18
 
 WORKDIR /app

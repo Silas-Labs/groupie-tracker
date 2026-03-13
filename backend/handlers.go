@@ -7,20 +7,6 @@ import (
 	"strings"
 )
 
-// home handler - this handler serves the homepage "index.html" and populates it with all artists' data, including their concerts' locations and dates. It uses the templates package to render the HTML template with the provided data.
-
-// func homeHandler(w http.ResponseWriter, r *http.Request) {
-// 	if r.URL.Path == "/"{
-// 	err := templates.ExecuteTemplate(w, "index.html", artistsData)
-// 	if err != nil {
-// 		renderServerError(w,r)
-// 	}
-// } else {
-// 	renderNotfoundError(w,r)
-// }
-// }
-
-
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		renderNotfoundError(w, r)
