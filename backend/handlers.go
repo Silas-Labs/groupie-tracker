@@ -7,20 +7,6 @@ import (
 	"strings"
 )
 
-// home handler - this handler serves the homepage "index.html" and populates it with all artists' data, including their concerts' locations and dates. It uses the templates package to render the HTML template with the provided data.
-
-// func homeHandler(w http.ResponseWriter, r *http.Request) {
-// 	if r.URL.Path == "/"{
-// 	err := templates.ExecuteTemplate(w, "index.html", artistsData)
-// 	if err != nil {
-// 		renderServerError(w,r)
-// 	}
-// } else {
-// 	renderNotfoundError(w,r)
-// }
-// }
-
-
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		renderNotfoundError(w, r)
@@ -140,7 +126,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // error handlers - these handlers render custom error pages for 500 Internal Server Error and 404 Not Found errors. They use the templates package to render the appropriate HTML template for each error type.
-func renderServerError(w http.ResponseWriter,r *http.Request) {
+func renderServerError(w http.ResponseWriter,_ *http.Request) {
 	w.WriteHeader(http.StatusInternalServerError)
 	err := templates.ExecuteTemplate(w, "500.html", nil)
 	if err != nil {
