@@ -140,7 +140,7 @@ func artistHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // error handlers - these handlers render custom error pages for 500 Internal Server Error and 404 Not Found errors. They use the templates package to render the appropriate HTML template for each error type.
-func renderServerError(w http.ResponseWriter,r *http.Request) {
+func renderServerError(w http.ResponseWriter,_ *http.Request) {
 	w.WriteHeader(http.StatusInternalServerError)
 	err := templates.ExecuteTemplate(w, "500.html", nil)
 	if err != nil {
