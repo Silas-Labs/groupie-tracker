@@ -97,7 +97,13 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 			}
 	}
 
-	err := templates.ExecuteTemplate(w, "index.html", artist)
+	data := PaginationData{
+		Artists:     artist,
+		CurrentPage: 1,
+		TotalPages:  1,
+	}
+
+	err := templates.ExecuteTemplate(w, "index.html", data)
 		if err != nil {
 			renderServerError(w,r)
 		}
