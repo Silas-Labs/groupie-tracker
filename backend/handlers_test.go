@@ -11,7 +11,14 @@ import (
 )
 
 func setup() {
-	templates = template.Must(template.ParseGlob("../frontend/templates/*.html"))
+	funcMap := template.FuncMap{
+		"add": func(a, b int) int { return a + b },
+		"sub": func(a, b int) int { return a - b },
+	}
+
+	templates = template.Must(
+		template.New("").Funcs(funcMap).ParseGlob("../frontend/templates/*.html"),
+	)
 	artistsData, _ = BuildArtistDataSet()
 }
 

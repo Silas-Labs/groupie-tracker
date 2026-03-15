@@ -104,9 +104,9 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err := templates.ExecuteTemplate(w, "index.html", data)
-		if err != nil {
-			renderServerError(w,r)
-		}
+	if err != nil {
+		renderServerError(w, r)
+	}
 }
 
 
